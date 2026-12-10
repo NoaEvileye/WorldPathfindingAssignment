@@ -85,7 +85,12 @@ namespace FrontierDispatch.Core
             }
 
             var beingRemoved = _heap[0];
-            _heap.Remove(_heap[0]);
+
+            var lastIndex = _heap.Count - 1;
+
+            Swap(lastIndex, 0);
+
+            _heap.Remove(_heap[lastIndex]);
 
             SiftDown(0);
 

@@ -61,7 +61,8 @@ Analysis: Elapsed time is 0 ms, further optmiization is borderline impossible an
 Explain your route finder at a useful high level and how the travel-budget query adapts the same ideas.
 
 Dijkstra's algorithm compares its neighboring nodes thruogh a MinPriorityQueue and moves towards the lowest priority one repeatedly while recording the cost of travel through the route until it reaches its goal node where it then moves back to the start and repeats this process, 
-replacing any nodes travel cost with a lower one where applicable. Once all routes to the goal have been checked it returns the cheapest route by going back through the route with the best cost.
+replacing any nodes travel cost with a lower one where applicable. Once all routes to the goal have been checked it returns the cheapest route by going back through the route with the best cost. The reason we can safely terminate the search once we reach the goal is because due to how it compares routes.
+We know if it can reach a location, then that location has connections back to the start. Additionally we can safely determine all other paths have been exhausted or are higher cost.
 
 With the travel-budget query you do the same thing but cut any routes short if the cost becomes greater than the budget.
 

@@ -17,6 +17,7 @@ namespace FrontierDispatch.Core
             if (connections == null) throw new ArgumentNullException(nameof(connections));
 
 
+
             _locations = new List<Location>(locations).ToArray();
             _connections = new List<Connection>(connections).ToArray();
 

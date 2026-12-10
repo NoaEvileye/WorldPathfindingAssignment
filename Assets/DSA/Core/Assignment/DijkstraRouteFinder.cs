@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace FrontierDispatch.Core
 {
@@ -43,6 +44,16 @@ namespace FrontierDispatch.Core
         {
             // TODO: implement Dijkstra using your prepared world representation
             // and MinPriorityQueue<T>.
+
+            if (!_world._LocationsByID.ContainsKey(startLocationId) || !_world._LocationsByID.ContainsKey(goalLocationId))
+            {
+                return RouteResult.NotFound(0);
+            }
+
+            if (startLocationId == goalLocationId)
+            {
+                return RouteResult.Success(new List<int> { startLocationId }, 0, 0);
+            }
 
             var frontier = new MinPriorityQueue<int>();
             var bestCost = new Dictionary<int, int>();

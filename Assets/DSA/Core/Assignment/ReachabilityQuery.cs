@@ -38,6 +38,17 @@ namespace FrontierDispatch.Core
         /// </summary>
         public IReadOnlyDictionary<int, int> FindReachable(int startLocationId, int maxTravelCost)
         {
+
+            if (!_world._LocationsByID.ContainsKey(startLocationId))
+            {
+                throw new InvalidOperationException("Bye :3");
+            }
+
+            if (maxTravelCost < 0)
+            {
+                throw new InvalidOperationException("Hi :3");
+            }
+
             var frontier = new MinPriorityQueue<int>();
             var bestCost = new Dictionary<int, int>();
             bestCost[startLocationId] = 0;
@@ -66,7 +77,6 @@ namespace FrontierDispatch.Core
             }
 
             return bestCost;
-
 
         }
     
