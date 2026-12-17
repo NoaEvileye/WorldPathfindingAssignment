@@ -90,7 +90,7 @@ namespace FrontierDispatch.Core
 
             Swap(lastIndex, 0);
 
-            _heap.Remove(_heap[lastIndex]);
+            _heap.RemoveAt(lastIndex);
 
             SiftDown(0);
 

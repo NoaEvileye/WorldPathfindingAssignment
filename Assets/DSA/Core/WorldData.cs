@@ -27,26 +27,34 @@ namespace FrontierDispatch.Core
 
             }
 
-
-            for (int i = 0; i < _connections.Length; ++i)
+            if (_connections.Length > 0)
             {
-                if (_ConnectionsByID.ContainsKey(_connections[i].FromLocationId))
+                for (int i = 0; i < _connections.Length; ++i)
                 {
-                    _ConnectionsByID[_connections[i].FromLocationId].Add(_connections[i]);
-                }
-                else
-                {
-                    List<Connection> NewFromLocationGroup = new()
+                    if (_ConnectionsByID.ContainsKey(_connections[i].FromLocationId))
                     {
-                        _connections[i]
-                    };
-                    _ConnectionsByID.Add(_connections[i].FromLocationId, NewFromLocationGroup);
+                        _ConnectionsByID[_connections[i].FromLocationId].Add(_connections[i]);
+                    }
+                    else
+                    {
+                        List<Connection> NewFromLocationGroup = new()
+                        {
+                            _connections[i]
+                        };
+                        _ConnectionsByID.Add(_connections[i].FromLocationId, NewFromLocationGroup);
+                    }
+
+
+
+
                 }
-
-
-
-
             }
+            else
+            {
+                List<Connection> NewFromLocationGroup = new();
+                _ConnectionsByID.Equals(NewFromLocationGroup);
+            }
+
             //_LocationsByID.Add(_connections[i].FromLocationId, _connections[i]);
         }
 

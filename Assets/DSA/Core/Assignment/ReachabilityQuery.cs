@@ -66,6 +66,7 @@ namespace FrontierDispatch.Core
 
                 foreach (var connection in _world.GetOutgoingConnections(entry))
                 {
+                    
                     int candidate = checked(bestCost[entry] + connection.TravelCost);
 
                     if (candidate <= maxTravelCost && (!bestCost.TryGetValue(connection.ToLocationId, out int known) || candidate < known))
