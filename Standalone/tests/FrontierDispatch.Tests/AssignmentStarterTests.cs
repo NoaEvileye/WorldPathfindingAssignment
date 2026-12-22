@@ -122,5 +122,16 @@ namespace FrontierDispatch.Tests
                 512
             ]));
         }
+
+        [Test]
+        public void PriorityQueue_MemoryUsage()
+        {
+            new ReachabilityQuery(SampleWorldFactory.CreateSmall());
+            long memory = GC.GetTotalMemory(true);
+
+            TestContext.WriteLine(memory);
+
+        }
+
     }
 }
