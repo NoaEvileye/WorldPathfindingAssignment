@@ -134,7 +134,7 @@ Analysis: Elapsed time is 0 ms, further optmiization is borderline impossible an
 
 
 
-we can compare the data from before. Now that we have added the entire routefinder system it has an expected uptick in elapsed time. For the amount of iterations and elapsed time is expected.
+we can compare the data from before. Now that we have added the entire routefinder system it has an expected uptick in elapsed time. For the amount of iterations and size the elapsed time is expected.
 
 
 
@@ -143,6 +143,82 @@ Connections: 9800
 Iterations: 5000
 Elapsed: 38025 ms
 Checksum: 109935119
+
+
+
+
+
+Here below we have comparisons of memory usage before and after the changes to the code.
+
+
+
+memory usage - first version
+
+&#x20;           //with 10.000 iterations of worldsample
+
+&#x20;           //30400512
+
+&#x20;           //with 1000 iterations of worldsample
+
+&#x20;           //18038784
+
+&#x20;           //with 1 iteration of worldsample
+
+&#x20;           //16494592
+
+
+
+memory usage - finished version
+
+&#x20;           //with 10.000 iterations of worldsample
+
+&#x20;           //31633408
+
+&#x20;           //with 1000 iterations of worldsample
+
+&#x20;           //19320832
+
+&#x20;           //with 1 iteration of worldsample
+
+&#x20;           //16781312
+
+
+
+Load - first version
+
+&#x20;           //with 10.000 iterations of worldsample
+
+&#x20;           //8,9091ms
+
+&#x20;           //with 1000 iterations of worldsample
+
+&#x20;           //1,3427ms
+
+&#x20;           //with 1 iteration of worldsample
+
+&#x20;           //0,5024ms
+
+
+
+load time - finished version
+
+&#x20;           //with 10.000 iterations of worldsample
+
+&#x20;           //15,5385ms
+
+&#x20;           //with 1000 iterations of worldsample
+
+&#x20;           //2,4733ms
+
+&#x20;           //with 1 iteration of worldsample
+
+&#x20;           //0,7153ms
+
+
+
+As can be seen, while the processes run faster and better, it has resulted in an uptick in memory usage and initial load time, since it is handling alot of the information just on start instead of repeatedly throughout the process. In our example this tradeoff is completely fine, and preferable to the alternative.
+
+
 
 
 

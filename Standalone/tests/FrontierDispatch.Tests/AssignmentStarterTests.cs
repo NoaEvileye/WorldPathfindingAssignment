@@ -1,7 +1,11 @@
-using System;
-using System.Collections.Generic;
-using NUnit.Framework;
 using FrontierDispatch.Core;
+using Microsoft.Extensions.DependencyModel;
+using NUnit.Framework;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext;
 
 namespace FrontierDispatch.Tests
 {
@@ -126,12 +130,68 @@ namespace FrontierDispatch.Tests
         [Test]
         public void PriorityQueue_MemoryUsage()
         {
-            new ReachabilityQuery(SampleWorldFactory.CreateSmall());
-            long memory = GC.GetTotalMemory(true);
+
+            for (int i = 0; i < 1000; i++)
+            {
+                new WorldQueries(SampleWorldFactory.CreateSmall());
+            }
+            
+
+            Process currentProcess = Process.GetCurrentProcess();
+            long memory = currentProcess.PrivateMemorySize64;
 
             TestContext.WriteLine(memory);
 
+            //with 10.000 iterations of all
+            //31424512
+            //with 1 iteration of all
+            //16302080
+
+            //with 10.000 iterations of priority queue
+            //19230720
+            //with 1 iteration of priority queue
+            //16351232
+
+            //with 10.000 iterations of worldsample
+            //31633408
+            //with 1000 iterations of worldsample
+            //19320832
+            //with 1 iteration of worldsample
+            //16781312
+
+
+
         }
+
+        [Test]
+        public void PriorityQueue_StartLoadTime()
+        {
+
+            var watch = Stopwatch.StartNew();
+
+            for (int i = 0; i < 1; i++)
+            {
+                new WorldQueries(SampleWorldFactory.CreateSmall());
+
+            }
+
+            watch.Stop();
+
+            TestContext.WriteLine($"The Execution time of the program is {watch.Elapsed.TotalMilliseconds}ms");
+
+
+
+            //with 10.000 iterations of worldsample
+            //15ms
+            //with 1000 iterations of worldsample
+            //2ms
+            //with 1 iteration of worldsample
+            //0ms
+
+        }
+
+
+
 
     }
 }
