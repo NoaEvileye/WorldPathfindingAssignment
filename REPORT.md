@@ -184,7 +184,7 @@ memory usage - finished version
 
 
 
-Load - first version
+preparation - first version
 
 &#x20;           //with 10.000 iterations of worldsample
 
@@ -200,7 +200,7 @@ Load - first version
 
 
 
-load time - finished version
+preparation time - finished version
 
 &#x20;           //with 10.000 iterations of worldsample
 
