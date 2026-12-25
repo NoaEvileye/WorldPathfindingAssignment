@@ -184,7 +184,7 @@ memory usage - finished version
 
 
 
-preparation - first version
+preparation time - first version
 
 &#x20;           //with 10.000 iterations of worldsample
 
