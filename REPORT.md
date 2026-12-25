@@ -216,7 +216,7 @@ preparation time - finished version
 
 
 
-As can be seen, while the processes run faster and better, it has resulted in an uptick in memory usage and initial load time, since it is handling alot of the information just on start instead of repeatedly throughout the process. In our example this tradeoff is completely fine, and preferable to the alternative.
+As can be seen, while the processes run faster and better, it has resulted in an uptick in memory usage and initial load time, since it is handling alot of the information just on start instead of repeatedly throughout the process. In our example this tradeoff is completely fine, and preferable to the alternative. This tradeoff is especially good as the difference between the initial and finished versions memory usage and preparation time are minimal.
 
 
 
